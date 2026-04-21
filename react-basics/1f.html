@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics - task 6</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        const container = document.querySelector('.js-container');
+        const packPrice = 10;
+        const socksPrice = 2*8;
+        const shippingCost = 5;
+        const productCost = packPrice + socksPrice;
+
+        const div = (<>
+    
+        <p>Product cost:${productCost}</p>
+        <p>shipping Cost:${shippingCost}</p>
+        <p>Total Cost:${shippingCost+productCost}</p>
+        <button>place order</button>
+        </>);
+        ReactDOM.createRoot(container).render(div);
+    </script>
+  </body>
+</html>

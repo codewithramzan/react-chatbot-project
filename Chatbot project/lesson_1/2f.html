@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>lesson -components</title>
+	</head>
+	<body>
+		<div class="js-container"></div>
+
+		<script src="https://unpkg.com/supersimpledev/react.js"></script>
+		<script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+		<script src="https://unpkg.com/supersimpledev/babel.js"></script>
+		<script type="text/babel">
+			const container = document.querySelector('.js-container');
+			function ProductDetail({name, price,discountprice}){
+				return (
+					<>
+					<p>{name}</p>
+					{!discountprice && <p>Price: ${price}</p>}
+					{discountprice && 
+						<>
+						<p><del>Price: ${price}</del></p>
+						<p> discount Price: $ {discountprice}</p>
+						</>
+					}
+					<button>Add to Cart</button>
+					</>
+				);
+			}
+			function App() {
+				return (
+					<>
+					<ProductDetail name="Cotten Socks" price="10.90" discountprice="5.45" />
+					<ProductDetail name="plain T-Shirt" price="7.99" />
+					<ProductDetail name="Tennis Ball" price="6.00" discountprice="5.45" />
+					</>
+				);
+			}
+			ReactDOM.createRoot(container).render(<App />);
+		</script>
+	</body>
+</html>
